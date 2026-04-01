@@ -571,7 +571,14 @@ void Battle::Arena::ApplyActionAttack( Command & cmd )
 
     Unit * attacker = GetTroopUID( attackerUID );
     Unit * defender = GetTroopUID( defenderUID );
-
+    
+//修改部分
+    // 如果attaker是 AI，不执行攻击命令
+    if ( attacker && ( getForce( attacker->GetCurrentColor() ).GetControl() & CONTROL_AI ) ) {
+        return;
+    }
+//修改结束
+    
     if ( !checkParameters( attacker, defender, dst, tgt, dir ) ) {
         ERROR_LOG( "Invalid parameters: "
                    << "attacker uid: " << GetHexString( attackerUID ) << ", defender uid: " << GetHexString( defenderUID ) << ", dst: " << dst << ", tgt: " << tgt
